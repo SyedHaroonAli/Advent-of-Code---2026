@@ -1,28 +1,28 @@
 const fs = require('fs')
 
-const fileInput = fs.readFileSync('../input/day_1_2_input.txt', 'utf-8').trim()
+const fileInput = fs
+  .readFileSync('../input/day_1_1_input.txt', 'utf-8')
+  .split('\n')
+  .map(Number)
+  .sort((a, b) => b - a)
+  .filter((value) => value !== 0)
 
-let total = 0,
-  charSet = ['r', 'o', 'y', 'g', 'b', 'v'],
-  i = 0
+const map = new Map()
 
-loop2: for (const char of fileInput) {
-  let counter = 0
-
-  loop1: while (true) {
-    if (charSet[i] === char) {
-      if (counter === 0 && charSet[i] === char) {
-        counter = 6
-      }
-      total += counter
-      break loop1
-    } else {
-      counter++
-    }
-    if (i === charSet.length - 1) {
-      i = 0
-    } else i++
+fileInput.forEach((node) => {
+  if (map.has(node)) {
+    map.set(node, map.get(node) + 1)
+  } else {
+    map.set(node, 1)
   }
+})
+
+let result = []
+
+for (const entry of map.entries()) {
+  result.push({ key: entry[0], value: entry[1] })
 }
 
-console.log(total)
+result.sort((a, b) => b.value - a.value)
+
+console.log(result.slice(-3))
